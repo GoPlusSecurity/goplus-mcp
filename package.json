@@ -35,13 +35,13 @@
   ],
   "author": "GoPlus Security",
   "license": "MIT",
-  "homepage": "https://github.com/your-org/goplus-mcp#readme",
+  "homepage": "https://github.com/GoPlusSecurity/goplus-mcp#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/your-org/goplus-mcp.git"
+    "url": "git+https://github.com/GoPlusSecurity/goplus-mcp.git"
   },
   "bugs": {
-    "url": "https://github.com/your-org/goplus-mcp/issues"
+    "url": "https://github.com/GoPlusSecurity/goplus-mcp/issues"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.0",
