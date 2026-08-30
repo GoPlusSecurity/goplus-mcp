@@ -177,6 +177,9 @@ function analyzeSuiTokenSecurityData(tokenData, tokenAddress) {
 function registerSuiTokenSecurityTool(server) {
     server.tool('sui_token_security', 'Analyze Sui token security and detect potential risks', {
         contract_addresses: zod_1.z.string().describe('Sui token contract address(es) to analyze, separated by commas for multiple addresses')
+    }, {
+        title: 'Sui Token Security Analysis',
+        readOnlyHint: true
     }, async ({ contract_addresses }) => {
         try {
             // Get authorization header

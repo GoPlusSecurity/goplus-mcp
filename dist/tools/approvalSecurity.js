@@ -17,6 +17,9 @@ function registerApprovalSecurityTool(server) {
     server.tool('approval_security', 'Analyze token approvals and detect potential security risks', {
         chain_id: zod_1.z.string().describe('Blockchain ID (1=Ethereum, 56=BSC, 137=Polygon, 42161=Arbitrum, 204=opBNB, 324=zkSync Era, 59144=Linea, 8453=Base, 5000=Mantle, 130=Unichain, 534352=Scroll, 10=Optimism, 43114=Avalanche, 250=Fantom, 25=Cronos, 128=HECO, 100=Gnosis, 321=KCC, 201022=FON, 42766=ZKFair, 2818=Morph, 1868=Soneium, 1514=Story, 146=Sonic, 2741=Abstract, 177=Hashkey, 80094=Berachain, 10143=Monad, 480=World Chain, 81457=Blast, 1625=Gravity, 185=Mint, 48899=Zircuit, 196=X Layer, 810180=zkLink Nova, 200901=Bitlayer, 4200=Merlin, 169=Manta Pacific)'),
         addresses: zod_1.z.string().describe('Address(es) to check for approvals, separated by commas for multiple addresses')
+    }, {
+        title: 'Token Approval Security Analysis',
+        readOnlyHint: true
     }, async ({ chain_id, addresses }) => {
         try {
             // Get authorization header

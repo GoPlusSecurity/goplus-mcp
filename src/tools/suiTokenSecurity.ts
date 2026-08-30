@@ -191,6 +191,10 @@ export function registerSuiTokenSecurityTool(server: McpServer): void {
     {
       contract_addresses: z.string().describe('Sui token contract address(es) to analyze, separated by commas for multiple addresses')
     },
+    {
+      title: 'Sui Token Security Analysis',
+      readOnlyHint: true
+    },
     async ({ contract_addresses }): Promise<CallToolResult> => {
       try {
         // Get authorization header

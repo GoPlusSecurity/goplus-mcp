@@ -17,6 +17,10 @@ export function registerPhishingWebsiteTool(server: McpServer): void {
     {
       url: z.string().describe('Website URL to check for phishing and security risks')
     },
+    {
+      title: 'Phishing Website Check',
+      readOnlyHint: true
+    },
     async ({ url }): Promise<CallToolResult> => {
       try {
         // Get authorization header

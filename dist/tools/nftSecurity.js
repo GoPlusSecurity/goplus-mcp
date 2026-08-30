@@ -18,6 +18,9 @@ function registerNftSecurityTool(server) {
         chain_id: zod_1.z.string().describe('Blockchain ID (1=Ethereum, 56=BSC, 137=Polygon, 42161=Arbitrum, 204=opBNB, 324=zkSync Era, 59144=Linea, 8453=Base, 5000=Mantle, 130=Unichain, 534352=Scroll, 10=Optimism, 43114=Avalanche, 250=Fantom, 25=Cronos, 128=HECO, 100=Gnosis, 321=KCC, 201022=FON, 42766=ZKFair, 2818=Morph, 1868=Soneium, 1514=Story, 146=Sonic, 2741=Abstract, 177=Hashkey, 80094=Berachain, 10143=Monad, 480=World Chain, 81457=Blast, 1625=Gravity, 185=Mint, 48899=Zircuit, 196=X Layer, 810180=zkLink Nova, 200901=Bitlayer, 4200=Merlin, 169=Manta Pacific)'),
         contract_addresses: zod_1.z.string().describe('NFT contract address(es) to analyze, separated by commas for multiple addresses'),
         token_id: zod_1.z.string().optional().describe('Optional token ID for specific NFT analysis')
+    }, {
+        title: 'NFT Contract Security Analysis',
+        readOnlyHint: true
     }, async ({ chain_id, contract_addresses, token_id }) => {
         try {
             // Get authorization header

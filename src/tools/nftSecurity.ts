@@ -19,6 +19,10 @@ export function registerNftSecurityTool(server: McpServer): void {
       contract_addresses: z.string().describe('NFT contract address(es) to analyze, separated by commas for multiple addresses'),
       token_id: z.string().optional().describe('Optional token ID for specific NFT analysis')
     },
+    {
+      title: 'NFT Contract Security Analysis',
+      readOnlyHint: true
+    },
     async ({ chain_id, contract_addresses, token_id }): Promise<CallToolResult> => {
       try {
         // Get authorization header
