@@ -1,0 +1,100 @@
+{
+  "$schema": "https://raw.githubusercontent.com/anthropics/mcpb/main/schemas/mcpb-manifest-v0.3.schema.json",
+  "manifest_version": "0.3",
+  "name": "goplus-mcp",
+  "display_name": "GoPlus Security",
+  "version": "1.0.1",
+  "description": "Web3 security analysis from GoPlus: token and NFT risk checks, malicious address detection, phishing site lookups, and approval audits.",
+  "long_description": "GoPlus Security is the leading Web3 security layer, providing protection across multiple blockchain ecosystems. This connector gives Claude direct access to GoPlus Security Intelligence so it can analyze token contracts for honeypots, liquidity traps and holder concentration, screen wallet and contract addresses against real-time threat intelligence, check URLs against the GoPlus phishing database, audit NFT contracts, and review outstanding token approvals for risk.\n\nCoverage spans 38 EVM-compatible chains (Ethereum, BSC, Base, Arbitrum, Polygon, Optimism, Avalanche, Berachain, Monad and more) plus native support for Solana, Sui and Tron.\n\nA GoPlus API key and secret are required. Request credentials at https://gopluslabs.io/security-api.",
+  "author": {
+    "name": "GoPlus Security",
+    "url": "https://gopluslabs.io"
+  },
+  "homepage": "https://gopluslabs.io",
+  "documentation": "https://github.com/GoPlusSecurity/goplus-mcp#readme",
+  "support": "https://github.com/GoPlusSecurity/goplus-mcp/issues",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GoPlusSecurity/goplus-mcp"
+  },
+  "license": "MIT",
+  "keywords": [
+    "blockchain",
+    "security",
+    "web3",
+    "defi",
+    "token-security",
+    "phishing-detection",
+    "nft-security",
+    "ethereum",
+    "solana",
+    "sui"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/dist/index.js"
+      ],
+      "env": {
+        "GOPLUS_API_KEY": "${user_config.api_key}",
+        "GOPLUS_API_SECRET": "${user_config.api_secret}"
+      }
+    }
+  },
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "GoPlus API Key",
+      "description": "Your GoPlus API key. Request credentials at https://gopluslabs.io/security-api",
+      "required": true,
+      "sensitive": true
+    },
+    "api_secret": {
+      "type": "string",
+      "title": "GoPlus API Secret",
+      "description": "Your GoPlus API secret. Request credentials at https://gopluslabs.io/security-api",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "tools": [
+    {
+      "name": "token_security",
+      "description": "Analyze token security for EVM-compatible blockchains, including honeypot detection, liquidity analysis and holder concentration."
+    },
+    {
+      "name": "malicious_address",
+      "description": "Detect malicious addresses and potential scams across multiple blockchains using real-time threat intelligence."
+    },
+    {
+      "name": "phishing_website",
+      "description": "Detect phishing websites and malicious URLs in the crypto space."
+    },
+    {
+      "name": "nft_security",
+      "description": "Analyze NFT contract security and detect potential risks, optionally for a specific token ID."
+    },
+    {
+      "name": "approval_security",
+      "description": "Analyze outstanding token approvals for an address and detect potential security risks."
+    },
+    {
+      "name": "solana_token_security",
+      "description": "Analyze Solana token security including mint authority, freeze capability and metadata mutability."
+    },
+    {
+      "name": "sui_token_security",
+      "description": "Analyze Sui token security including contract upgradeability and capability ownership."
+    }
+  ],
+  "tools_generated": false,
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}

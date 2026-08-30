@@ -14,6 +14,23 @@ To use this MCP server, you need GoPlus API credentials. You can obtain your API
 npm install -g goplus-mcp
 ```
 
+### Claude Desktop (one-click install)
+
+The easiest way to install is the prebuilt MCP Bundle. Download `goplus-mcp-<version>.mcpb`
+from the [latest release](https://github.com/GoPlusSecurity/goplus-mcp/releases/latest) and
+double-click it, or drag it into Claude Desktop's **Settings → Extensions** pane. Claude will
+prompt you for your GoPlus API key and secret, which are stored in the OS keychain and passed
+to the server as environment variables.
+
+The bundle is self-contained — it ships the compiled server together with its production
+dependencies, so no separate `npm install` is needed.
+
+To build the bundle yourself:
+
+```bash
+npm run build:mcpb
+```
+
 ### Configuration in Claude
 To use this MCP server in the Claude desktop application, add the following to Claude's configuration file:
 
@@ -41,6 +58,11 @@ To use this MCP server in the Claude desktop application, add the following to C
 |--------|-------------|---------------|
 | `-k, --key <key>` | GoPlus API Key | - |
 | `-s, --secret <secret>` | GoPlus API Secret | - |
+
+Credentials may also be supplied via the `GOPLUS_API_KEY` and `GOPLUS_API_SECRET`
+environment variables. Command line flags take precedence when both are present.
+Environment variables are preferred for automated launches, since process arguments
+are visible to other processes on the machine.
 
 ## Supported Blockchains
 

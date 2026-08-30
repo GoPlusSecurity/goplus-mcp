@@ -137,3 +137,4 @@ out
 # Development and testing files
 claude_desktop_config.json
 dump.rdb
+*.mcpb
