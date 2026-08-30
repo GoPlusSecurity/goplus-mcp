@@ -11,9 +11,13 @@ program
 
 const options = program.opts();
 
-// GoPlus API configuration
-export const GOPLUS_API_KEY = options.key || "";
-export const GOPLUS_API_SECRET = options.secret || "";
+// GoPlus API configuration.
+// Credentials may be supplied either as command line flags (--key/--secret) or
+// as environment variables. Environment variables are preferred when the server
+// is launched by a client such as an MCP Bundle (.mcpb), since process
+// arguments are visible to other processes on the machine.
+export const GOPLUS_API_KEY = options.key || process.env.GOPLUS_API_KEY || "";
+export const GOPLUS_API_SECRET = options.secret || process.env.GOPLUS_API_SECRET || "";
 
 // API base URL (fixed)
 export const API_BASE_URL = "https://api.gopluslabs.io/api/v1";
