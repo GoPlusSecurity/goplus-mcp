@@ -18,6 +18,9 @@
     "url": "https://github.com/GoPlusSecurity/goplus-mcp"
   },
   "license": "MIT",
+  "privacy_policies": [
+    "https://github.com/GoPlusSecurity/goplus-mcp#privacy-policy"
+  ],
   "keywords": [
     "blockchain",
     "security",
