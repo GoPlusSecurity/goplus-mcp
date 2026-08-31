@@ -258,6 +258,9 @@ function analyzeSolanaTokenSecurityData(tokenData, tokenAddress) {
 function registerSolanaTokenSecurityTool(server) {
     server.tool('solana_token_security', 'Analyze Solana token security and detect potential risks', {
         contract_addresses: zod_1.z.string().describe('Solana token contract address(es) to analyze, separated by commas for multiple addresses')
+    }, {
+        title: 'Solana Token Security Analysis',
+        readOnlyHint: true
     }, async ({ contract_addresses }) => {
         try {
             // Get authorization header

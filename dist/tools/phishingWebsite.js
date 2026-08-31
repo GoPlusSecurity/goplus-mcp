@@ -16,6 +16,9 @@ const api_js_1 = require("../utils/api.js");
 function registerPhishingWebsiteTool(server) {
     server.tool('phishing_website', 'Detect phishing websites and malicious URLs in the crypto space', {
         url: zod_1.z.string().describe('Website URL to check for phishing and security risks')
+    }, {
+        title: 'Phishing Website Check',
+        readOnlyHint: true
     }, async ({ url }) => {
         try {
             // Get authorization header

@@ -14,6 +14,23 @@ To use this MCP server, you need GoPlus API credentials. You can obtain your API
 npm install -g goplus-mcp
 ```
 
+### Claude Desktop (one-click install)
+
+The easiest way to install is the prebuilt MCP Bundle. Download `goplus-mcp-<version>.mcpb`
+from the [latest release](https://github.com/GoPlusSecurity/goplus-mcp/releases/latest) and
+double-click it, or drag it into Claude Desktop's **Settings → Extensions** pane. Claude will
+prompt you for your GoPlus API key and secret, which are stored in the OS keychain and passed
+to the server as environment variables.
+
+The bundle is self-contained — it ships the compiled server together with its production
+dependencies, so no separate `npm install` is needed.
+
+To build the bundle yourself:
+
+```bash
+npm run build:mcpb
+```
+
 ### Configuration in Claude
 To use this MCP server in the Claude desktop application, add the following to Claude's configuration file:
 
@@ -41,6 +58,11 @@ To use this MCP server in the Claude desktop application, add the following to C
 |--------|-------------|---------------|
 | `-k, --key <key>` | GoPlus API Key | - |
 | `-s, --secret <secret>` | GoPlus API Secret | - |
+
+Credentials may also be supplied via the `GOPLUS_API_KEY` and `GOPLUS_API_SECRET`
+environment variables. Command line flags take precedence when both are present.
+Environment variables are preferred for automated launches, since process arguments
+are visible to other processes on the machine.
 
 ## Supported Blockchains
 
@@ -181,6 +203,55 @@ This MCP server covers the following GoPlus API endpoints:
 - Approval Security Analysis (EVM chains)
 - Solana Token Security Analysis
 - Sui Token Security Analysis
+
+## Privacy Policy
+
+<!--
+  TODO (GoPlus): if an official privacy policy page is published, point the
+  `privacy_policies` array in manifest.json at it instead of this section.
+-->
+
+This connector runs locally on your machine. It has no backend of its own and
+transmits data to no service other than the GoPlus Security API.
+
+### What is collected and sent
+
+To answer a security query, the connector sends the parameters of that query to
+the GoPlus Security API at `https://api.gopluslabs.io`:
+
+- contract and wallet addresses you ask about
+- chain IDs
+- URLs you ask to be checked for phishing
+- NFT token IDs
+
+Handling of that data once received is governed by GoPlus's own API terms.
+
+### Credentials
+
+Your API key and secret are supplied at install time and stored by Claude
+Desktop in your operating system's keychain. They are passed to the server as
+environment variables.
+
+The secret is never transmitted. Authentication sends only the API key, a
+timestamp, and a SHA-1 signature derived from them; the resulting access token
+is held in memory, expires after 24 hours, and is never written to disk.
+
+### What is not collected
+
+- No conversation data, chat history, memory, or user files are read or sent.
+- Nothing is written to disk, and no logs or telemetry are produced.
+- No analytics service and no third party other than the GoPlus API is contacted.
+
+### Retention
+
+The connector itself retains nothing beyond the in-memory access token, which is
+discarded when the process exits. Retention of query data received by the GoPlus
+API is governed by GoPlus's API terms.
+
+### Contact
+
+Questions about this connector: https://github.com/GoPlusSecurity/goplus-mcp/issues
+Questions about the GoPlus API: https://gopluslabs.io
 
 ## License
 
